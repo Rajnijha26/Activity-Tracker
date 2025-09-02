@@ -1,0 +1,27 @@
+{
+  "name": "activity-tracker",
+  "version": "1.0.0",
+  "description": "Daily Activity Tracker Mobile App",
+  "main": "App.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "build": "eas build --platform android",
+    "build-apk": "eas build --platform android --profile preview",
+    "eject": "expo eject"
+  },
+  "dependencies": {
+    "expo": "~49.0.0",
+    "react": "18.2.0",
+    "react-native": "0.72.6",
+    "react-native-webview": "13.2.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "babel-preset-expo": "~9.5.0",
+    "typescript": "^5.9.2"
+  },
+  "private": true
+}

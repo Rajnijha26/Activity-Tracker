@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create App Icons</title>
+</head>
+<body>
+    <canvas id="canvas" width="1024" height="1024"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Background gradient
+        const gradient = ctx.createLinearGradient(0, 0, 1024, 1024);
+        gradient.addColorStop(0, '#06b6d4');
+        gradient.addColorStop(1, '#0891b2');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 1024, 1024);
+        
+        // Add rounded corners
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 1024, 1024, 180);
+        ctx.fill();
+        
+        // Reset composite operation
+        ctx.globalCompositeOperation = 'source-over';
+        
+        // Add icon (tasks symbol)
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 400px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('📋', 512, 512);
+        
+        // Download the icon
+        const link = document.createElement('a');
+        link.download = 'icon.png';
+        link.href = canvas.toDataURL();
+        link.click();
+        
+        // Create smaller versions
+        setTimeout(() => {
+            // Adaptive icon (512x512)
+            canvas.width = 512;
+            canvas.height = 512;
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 200px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('📋', 256, 256);
+            
+            const adaptiveLink = document.createElement('a');
+            adaptiveLink.download = 'adaptive-icon.png';
+            adaptiveLink.href = canvas.toDataURL();
+            adaptiveLink.click();
+        }, 1000);
+        
+        setTimeout(() => {
+            // Favicon (32x32)
+            canvas.width = 32;
+            canvas.height = 32;
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 32, 32);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('📋', 16, 16);
+            
+            const faviconLink = document.createElement('a');
+            faviconLink.download = 'favicon.png';
+            faviconLink.href = canvas.toDataURL();
+            faviconLink.click();
+        }, 2000);
+    </script>
+</body>
+</html>
